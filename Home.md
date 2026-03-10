@@ -11,7 +11,7 @@ There are two hard requirements for self-hosting this Addon:
     - This is unfortunately a hard requirement for Stremio, not this app.
     - These guides will provide options in order to meet this requirement.
 
-It must be noted that to install an Addon directly to Stremio, it MUST be `https` with a TLS certificate. However, Stremio does not care if the video streams themselves are plain `http`, which is how this addon works over the LAN. Throughout these guides, you will options for Base and Public URLs. 
+It must be noted that to install an Addon directly to Stremio, it MUST be `https` with a TLS certificate. However, Stremio does not care if the video streams themselves are plain `http`, which is how this addon works over the LAN. Throughout these guides, you will see options for Base and Public URLs. 
 
 - **Base URL** refers to the URL as reachable over the LAN (e.g. http://192.168.1.10:8078).
 - **Public URL** is the `https` full domained URL of Lanio.
