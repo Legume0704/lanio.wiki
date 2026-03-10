@@ -28,4 +28,4 @@ Here are options (though not the only options) for deployment:
 1. Route with a reverse proxy that serves a TLS Certificate for your domain
    - This is an advanced setup that will not be covered in these guides. I assume you know what you're doing if you go this route.
 
-[Deployment Guide](/Deployment-Guide)
+[Deployment Guide](Deployment-Guide)
