@@ -1,6 +1,6 @@
 ### Docker
 
-It's highly recommended to run Lanio as a docker container. Example compose and env files can be found in [the examples folder](examples/). This assumes you already have docker installed.
+It's highly recommended to run Lanio as a docker container. Example compose and env files can be found in [the examples folder](https://github.com/Legume0704/lanio/tree/main/examples). This assumes you already have docker installed.
 
 1. Download the compose.yaml and .env.sample files (the ts-serve.json file is only needed for Tailscale configuration):
 
