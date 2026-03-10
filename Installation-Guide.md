@@ -5,7 +5,7 @@
 > [!TIP]
 > [AIOStreams Deployment Guide](https://docs.aiostreams.viren070.me/getting-started/deployment)
 
-First, set up and start Lanio on your server with your media (See Setup section above).
+First, set up and start Lanio on your server with your media (See [Deployment Guide](Deployment-Guide)).
 
 Then, in your local AIOStreams instance, add this as a custom Addon:
 
