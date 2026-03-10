@@ -2,7 +2,7 @@
 
 [AIOStreams](https://github.com/Viren070/AIOStreams) is a self-hosted Stremio addon aggregator. It's the recommended method of installation because its authentication system is robust, adding another layer of security on top of Lanio. In addition, you only need to manage TLS certificate and domain configuration for AIOStreams, since AIOStreams can use a custom addon with plain HTTP, so Lanio can stay on plain HTTP on your local network.
 
-[AIOStreams Deployment Guide](https://github.com/Viren070/AIOStreams/wiki/Deployment)
+[AIOStreams Deployment Guide](https://docs.aiostreams.viren070.me/getting-started/deployment)
 
 First, set up and start Lanio on your server with your media (See Setup section above).
 
