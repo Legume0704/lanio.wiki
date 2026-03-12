@@ -24,7 +24,7 @@ As long as your local AIOStreams instance can reach Lanio with its Base URL, `PU
 ### Installation in public AIOStreams (E.g. [Elfhosted](https://aiostreams.elfhosted.com))
 
 > [!WARNING]
-> Lanio currently has no method of authentication. If you go this route, your media will be accessible on the public internet!
+> This exposes Lanio to the public internet. It's strongly recommended to set the `PASSWORD` environment variable!
 
 Note that this is only possible if you have a static public IP address. I have not tested this, but it's theoretically possible. Please let me know if I'm wrong on any of this.
 
@@ -39,7 +39,7 @@ Note that this is only possible if you have a static public IP address. I have n
 ## Tailscale Funnel
 
 > [!WARNING]
-> Lanio currently has no method of authentication. If you go this route, your media will be accessible on the public internet!
+> This exposes Lanio to the public internet. It's strongly recommended to set the `PASSWORD` environment variable!
 
 [Tailscale](https://tailscale.com/) is mainly a self-hosted VPN service. However, it has one killer feature that we will leverage here: [Funneling](https://tailscale.com/docs/features/tailscale-funnel). A Funnel reverse proxies to your tailscale node running on the server with a `ts.net` subdomain, handling all of the TLS certificate setup for you. This is exactly what we need for direct Stremio installation, and useful if you're on a CG-NAT with a nonunique public IP address (like me)
 
