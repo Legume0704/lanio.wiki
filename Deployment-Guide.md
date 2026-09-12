@@ -27,5 +27,6 @@ It's highly recommended to run Lanio as a docker container. Example compose and 
 | `PORT`         | No       | `8078`  | Port to listen on                                                                                                                                |
 | `BASE_URL`     | No       | -       | Base URL used in video stream URLs (e.g. `http://192.168.1.10:8078`). Required if Stremio/AIOStreams can't reach `localhost`                     |
 | `PUBLIC_URL`   | No       | -       | URL advertised for the manifest install link (home page and startup logs). Must be HTTPS if installing the addon directly in Stremio (see below) |
+| `POSTER_URL`   | No       | TMDB    | URL used for posters in catalogs, example: https://btttr.cc/poster/imdb/poster-default/{imdb_id}.jpg |
 
 If neither `BASE_URL` nor `PUBLIC_URL` is set, stream URLs will use `http://localhost:{PORT}`.
