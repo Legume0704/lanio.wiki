@@ -76,3 +76,24 @@ Note that this is only possible if you have a static public IP address. I have n
 This is what I personally do. Instead of Funneling directly to Lanio, I funnel to my local AIOStreams instance with a Lanio Addon configured there, along with all my other Addons.
 
 Feel free to use the tailscale configuration in the compose file, change `TS_HOSTNAME` to what you prefer (what will show up in Tailscale and your Tailscale domain), and change `ts-config.json` to route to your AIOStreams instance instead.
+
+## Sonarr & Radarr Webhooks (Optional)
+
+Lanio can rescan your media library whenever Sonarr or Radarr imports, renames, or deletes files. This keeps your catalog in sync even when the file watcher misses an event — e.g. for media on a network share that doesn't reliably emit filesystem events.
+
+1. On the Lanio home page, copy your full manifest URL, e.g.
+`http://192.168.1.10:8078/<token>/manifest.json`
+2. Your webhook URL is the same URL with manifest.json replaced by rescan:
+`POST http://192.168.1.10:8078/<token>/rescan`
+    - If you haven't set a PASSWORD, there's no token — just use `http://192.168.1.10:8078/rescan`. The request body is ignored, so no headers or authentication need to be configured.
+
+In Sonarr/Radarr:
+1. Settings → Connect → + → Webhook
+2. Enter the rescan URL and select On Import, On Rename, and (optionally) On Episode/Movie File Delete under Triggers
+3. Leave Schema on JSON (if available) and save
+
+> [!NOTE]
+> The endpoint returns 202 Accepted immediately and the scan runs in the background. If a scan is already running, the request is queued and a follow-up scan starts once the current one finishes.
+
+> [!TIP]
+> Webhooks usually point at Lanio's LAN address (`BASE_URL`), even if Lanio is exposed publicly through AIOStreams or Tailscale Funnel. If Sonarr/Radarr run on the same machine as Lanio, stick with the local IP. As an alternative to webhooks, you can set `SCAN_CRON` in your .env to trigger a full rescan on a schedule instead.
