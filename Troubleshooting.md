@@ -20,6 +20,14 @@ When an IMDb ID is present in the filename, the TMDB title search is skipped ent
 
 Set `BASE_URL` to the IP/hostname Stremio can actually reach. This is commonly needed when running on a NAS or server that's not `localhost` from Stremio's perspective.
 
-## Didn't detect changes 
+## Didn't detect changes
 
-Restart Lanio and it will do a full scan of the media directory. I'm still working out the kinks so please report an issue and describe how exactly changes were made and I'll make adjustments to the file watcher.
+The file watcher can be unreliable with network-based storage. This can be mitigated by a few methods:
+
+1. Restart Lanio and it will do a full scan of the media directory.
+2. Hit `POST /rescan` (or `POST /<token>/rescan` if you have `PASSWORD` set) and it will trigger another rescan
+    - Note this can be set up as a [webhook if you use radarr or sonarr](https://github.com/Legume0704/lanio/wiki/Installation-Guide#sonarr--radarr-webhooks-optional)
+3. Set environment config `SCAN_CRON` to regularly rescan your media
+    - Example: `0 3 * * *` will rescan every day at 3:00 AM.
+
+If you believe that the file watcher should've detected changes, please submit an issue as I'm still working out the kinks 😅
