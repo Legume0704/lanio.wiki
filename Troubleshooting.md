@@ -16,6 +16,8 @@ Find the IMDb ID for any title by opening its IMDb page, it's in the URL:
 
 When an IMDb ID is present in the filename, the TMDB title search is skipped entirely.
 
+However, I would still like to make this as robust as possible, so if you have titles that didn't match correctly, please submit an issue!
+
 ## Can't reach streams
 
 Set `BASE_URL` to the IP/hostname Stremio can actually reach. This is commonly needed when running on a NAS or server that's not `localhost` from Stremio's perspective.
