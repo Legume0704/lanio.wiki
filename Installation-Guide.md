@@ -79,7 +79,7 @@ Feel free to use the tailscale configuration in the compose file, change `TS_HOS
 
 ## Sonarr & Radarr Webhooks (Optional)
 
-Lanio can rescan your media library whenever Sonarr or Radarr imports, renames, or deletes files. This keeps your catalog in sync even when the file watcher misses an event — e.g. for media on a network share that doesn't reliably emit filesystem events.
+While Lanio comes equipped with a file watcher that should catch changes to your media library, it can be unreliable with network-based storage. To get around this, Lanio can rescan your media library whenever Sonarr or Radarr imports, renames, or deletes files. This keeps your catalog in sync even when the file watcher misses an event.
 
 1. On the Lanio home page, copy your full manifest URL, e.g.
 `http://192.168.1.10:8078/<token>/manifest.json`
