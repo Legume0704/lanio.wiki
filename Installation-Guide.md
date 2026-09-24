@@ -36,6 +36,12 @@ Note that this is only possible if you have a static public IP address. I have n
 2. Edit router settings with port forwarding to your Lanio server with `8078` (or your configured port)
 3. Follow **AIOStreams** installation steps above with your `PUBLIC_URL`
 
+## Local Network Only with Nuvio
+
+Nuvio (and possibly other Stremio-like apps) does not have the hard requirement that addons must have an `https` route with a valid TLS certificate. This means you can provide manifest URL with your local IP address and it should work if it's reachable from whatever device is streaming the content.
+
+However, the downside is this will not work outside of your local network or VPN (like Tailscale). If you choose to expose a port to Lanio to the public internet, I would advise against `http` only as that does not encrypt your traffic, including your token if you enable authentication.
+
 ## Tailscale Funnel
 
 > [!WARNING]
