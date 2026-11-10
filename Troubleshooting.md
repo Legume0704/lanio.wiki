@@ -2,6 +2,28 @@
 
 Check `/health` to confirm files are indexed. Look at logs for TMDB lookup errors or filename parse failures.
 
+## Recordings don't appear
+
+Files without a TMDB match are skipped unless `UNMATCHED_CATALOG=true` is set. When enabled, they appear in a separate **Unmatched Files on Local Network** catalog, not in Movies or Series.
+
+- Confirm the file has a known video extension (`ts`, `mkv`, `mp4`, etc.). Subtitles, NFO files, and artwork are never listed.
+- Check the scan logs: a file that is still playable is logged as `No TMDB match, listing as unmatched`.
+- The directory is scanned at startup and when the file watcher sees changes. Use `POST /rescan` or `SCAN_CRON` if a new recording hasn't appeared.
+
+## Recording poster or logo doesn't show
+
+Poster sidecars are matched by filename, in the same folder as the video:
+
+```
+game-2026-11-9.ts
+game-2026-11-9.jpg
+```
+
+- The image must have the same basename as the video. A folder-level `poster.jpg` is not used.
+- Supported types are `jpg`, `jpeg`, `png`, and `webp` (upper-case extensions work too).
+- If there is no matching image, the catalog falls back to showing the filename, which is expected.
+- Adding or replacing the image does not require a rescan, but Stremio may cache the old tile until it refreshes the catalog.
+
 ## Wrong match
 
 TMDB lookup is best-effort. You can force the correct match by adding the IMDb ID anywhere in the filename (or folder name for TV shows):
